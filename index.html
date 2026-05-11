@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CultCredit – Maximize Every Swipe</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green:       #1A7A45;
+    --green-mid:   #22A05A;
+    --green-light: #2ECC71;
+    --green-pale:  #E8F5EE;
+    --green-pale2: #C8E6D4;
+    --green-dim:   #145C34;
+    --white:       #FFFFFF;
+    --off-white:   #F6FAF7;
+    --card-bg:     #FFFFFF;
+    --border:      #D0E8D9;
+    --text:        #0F2718;
+    --text2:       #2D4A37;
+    --muted:       #6B8A76;
+    --wa-green:    #25D366;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 18px 56px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(255,255,255,0.93);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 1px 20px rgba(26,122,69,0.07);
+  }
+  .logo { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 900; color: var(--green); }
+  .nav-links { display: flex; gap: 32px; list-style: none; align-items: center; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--green); }
+  .nav-cta { background: var(--green) !important; color: #fff !important; padding: 10px 24px; border-radius: 8px; font-weight: 600 !important; font-size: 14px !important; transition: background 0.2s !important; }
+  .nav-cta:hover { background: var(--green-dim) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(155deg, #FFFFFF 0%, #E8F5EE 45%, #B8DFC8 100%);
+    display: flex; align-items: center;
+    padding: 130px 56px 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; right: -80px; top: -80px;
+    width: 580px; height: 580px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(46,204,113,0.2) 0%, transparent 70%);
+    animation: breathe 7s ease-in-out infinite alternate;
+  }
+  .hero::after {
+    content: ''; position: absolute; left: 35%; bottom: -40px;
+    width: 320px; height: 320px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(26,122,69,0.12) 0%, transparent 70%);
+    animation: breathe 9s ease-in-out infinite alternate-reverse;
+  }
+  @keyframes breathe { from { transform: scale(1); } to { transform: scale(1.18); } }
+
+  .hero-content { position: relative; z-index: 2; max-width: 620px; animation: fadeUp 0.7s ease both; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:translateY(0); } }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(26,122,69,0.1); border: 1px solid rgba(26,122,69,0.25);
+    border-radius: 100px; padding: 6px 18px;
+    font-size: 12px; font-weight: 700; color: var(--green);
+    letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 28px;
+  }
+  .pulse-dot { width: 7px; height: 7px; background: var(--green-light); border-radius: 50%; display: inline-block; animation: blink 1.5s ease-in-out infinite; }
+  @keyframes blink { 0%,100%{ opacity:1; } 50%{ opacity:0.2; } }
+
+  h1 { font-family: 'Playfair Display', serif; font-size: clamp(40px, 5.5vw, 70px); font-weight: 900; line-height: 1.1; letter-spacing: -1.5px; margin-bottom: 22px; color: var(--text); }
+  h1 em { font-style: normal; color: var(--green); position: relative; display: inline-block; }
+  h1 em::after { content: ''; position: absolute; left: 0; bottom: -4px; right: 0; height: 4px; background: linear-gradient(90deg, var(--green-light), var(--green)); border-radius: 4px; }
+
+  .hero-sub { font-size: 18px; color: var(--text2); line-height: 1.75; font-weight: 300; margin-bottom: 40px; max-width: 500px; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  .btn-primary { background: var(--green); color: #fff; font-weight: 700; font-size: 15px; padding: 16px 36px; border-radius: 10px; text-decoration: none; box-shadow: 0 8px 28px rgba(26,122,69,0.32); transition: background 0.2s, transform 0.2s, box-shadow 0.2s; }
+  .btn-primary:hover { background: var(--green-dim); transform: translateY(-2px); box-shadow: 0 14px 36px rgba(26,122,69,0.42); }
+
+  .btn-outline { background: transparent; color: var(--green); font-weight: 600; font-size: 15px; padding: 15px 28px; border-radius: 10px; text-decoration: none; border: 2px solid var(--green); transition: background 0.2s, color 0.2s; }
+  .btn-outline:hover { background: var(--green); color: #fff; }
+
+  /* STATS TICKER */
+  .stats-bar { background: var(--green); padding: 18px 0; overflow: hidden; position: relative; }
+  .stats-bar::before, .stats-bar::after { content:''; position:absolute; top:0; bottom:0; width:80px; z-index:3; }
+  .stats-bar::before { left:0; background:linear-gradient(to right,var(--green),transparent); }
+  .stats-bar::after  { right:0; background:linear-gradient(to left,var(--green),transparent); }
+  .stats-track { display:flex; gap:56px; align-items:center; animation:ticker 22s linear infinite; white-space:nowrap; padding:0 40px; }
+  @keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+  .stat-item { display:flex; align-items:center; gap:10px; }
+  .stat-num { font-size:20px; font-weight:700; color:#fff; font-family:'Playfair Display',serif; }
+  .stat-label { font-size:13px; color:rgba(255,255,255,0.75); }
+  .stat-dot { width:5px; height:5px; background:rgba(255,255,255,0.35); border-radius:50%; flex-shrink:0; }
+
+  /* SHARED */
+  section { padding: 96px 56px; position: relative; z-index: 1; }
+  .section-tag { font-size:11px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; color:var(--green); margin-bottom:14px; display:block; }
+  .section-title { font-family:'Playfair Display',serif; font-size:clamp(30px,3.8vw,50px); font-weight:900; line-height:1.15; letter-spacing:-0.5px; color:var(--text); margin-bottom:18px; }
+  .section-sub { font-size:17px; color:var(--muted); line-height:1.75; max-width:540px; }
+
+  /* BENEFITS */
+  .benefits { background: var(--off-white); }
+  .benefits-header { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:24px; margin-bottom:52px; }
+  .benefits-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+
+  .benefit-card { background:var(--white); border:1.5px solid var(--border); border-radius:16px; padding:36px 30px; position:relative; overflow:hidden; transition:transform 0.25s,border-color 0.25s,box-shadow 0.25s; cursor:default; }
+  .benefit-card::after { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--green-light),var(--green)); opacity:0; transition:opacity 0.25s; }
+  .benefit-card:hover { transform:translateY(-4px); border-color:var(--green-pale2); box-shadow:0 16px 48px rgba(26,122,69,0.1); }
+  .benefit-card:hover::after { opacity:1; }
+
+  .benefit-icon { width:52px; height:52px; border-radius:14px; background:var(--green-pale); display:flex; align-items:center; justify-content:center; font-size:22px; margin-bottom:18px; }
+  .benefit-title { font-size:17px; font-weight:700; margin-bottom:10px; color:var(--text); }
+  .benefit-desc  { font-size:14px; color:var(--muted); line-height:1.7; }
+  .benefit-pill  { display:inline-block; margin-top:16px; background:var(--green-pale); color:var(--green); font-size:12px; font-weight:700; padding:4px 12px; border-radius:100px; }
+
+  /* HOW */
+  .how { background: var(--white); }
+  .how-inner { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+  .steps { margin-top:36px; }
+  .step { display:flex; gap:20px; padding:24px 0; border-bottom:1px solid var(--border); }
+  .step:last-child { border-bottom:none; }
+  .step:hover .step-num { background:var(--green); color:#fff; border-color:var(--green); }
+
+  .step-num { width:40px; height:40px; border-radius:50%; background:var(--green-pale); border:2px solid var(--green-pale2); display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700; color:var(--green); flex-shrink:0; margin-top:2px; font-family:'Playfair Display',serif; transition:background 0.2s,color 0.2s,border-color 0.2s; }
+  .step-content h4 { font-size:16px; font-weight:700; margin-bottom:5px; color:var(--text); }
+  .step-content p  { font-size:14px; color:var(--muted); line-height:1.65; }
+
+  .card-visual { position:relative; height:440px; display:flex; align-items:center; justify-content:center; }
+  .cc-card { width:330px; height:205px; border-radius:20px; padding:26px; position:absolute; display:flex; flex-direction:column; justify-content:space-between; }
+  .cc-card-1 { background:linear-gradient(135deg,#1A7A45,#0D4D2A); box-shadow:0 24px 70px rgba(26,122,69,0.38); transform:rotate(-5deg) translateY(-18px); z-index:1; }
+  .cc-card-2 { background:linear-gradient(135deg,#F6FAF7,#D4EEE0); border:2px solid var(--border); box-shadow:0 24px 70px rgba(0,0,0,0.1); transform:rotate(4deg) translateY(22px); z-index:2; }
+  .cc-chip   { width:34px; height:26px; border-radius:5px; background:linear-gradient(135deg,rgba(255,255,255,0.65),rgba(255,255,255,0.25)); }
+  .cc-chip-2 { background:linear-gradient(135deg,var(--green-light),var(--green)); }
+  .cc-bank-w { font-family:'Playfair Display',serif; font-size:15px; font-weight:700; color:#fff; }
+  .cc-bank-g { font-family:'Playfair Display',serif; font-size:15px; font-weight:700; color:var(--green); }
+  .cc-num-w  { font-size:12px; letter-spacing:3px; color:rgba(255,255,255,0.6); }
+  .cc-num-g  { font-size:12px; letter-spacing:3px; color:var(--muted); }
+  .cc-holder-w { font-size:11px; letter-spacing:1px; color:rgba(255,255,255,0.45); text-transform:uppercase; }
+  .cc-holder-g { font-size:11px; letter-spacing:1px; color:var(--muted); text-transform:uppercase; }
+
+  .savings-badge { position:absolute; bottom:50px; right:0; background:var(--green); border-radius:14px; padding:16px 20px; z-index:10; box-shadow:0 12px 40px rgba(26,122,69,0.35); animation:float 3.5s ease-in-out infinite; }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-9px)} }
+  .savings-badge .amount { font-size:22px; font-weight:700; color:#fff; }
+  .savings-badge .label  { font-size:11px; color:rgba(255,255,255,0.72); margin-top:2px; }
+
+  /* REWARDS */
+  .rewards { background: var(--off-white); }
+  .rewards-inner { display:grid; grid-template-columns:1fr 1.1fr; gap:72px; align-items:start; }
+  .rewards-list { margin-top:36px; display:flex; flex-direction:column; gap:14px; }
+
+  .reward-item { background:var(--white); border:1.5px solid var(--border); border-radius:12px; padding:18px 22px; display:flex; align-items:center; gap:14px; transition:border-color 0.2s,transform 0.2s,box-shadow 0.2s; }
+  .reward-item:hover { border-color:var(--green-mid); transform:translateX(5px); box-shadow:0 4px 18px rgba(26,122,69,0.1); }
+  .reward-icon { font-size:22px; width:42px; text-align:center; }
+  .reward-info h5 { font-size:15px; font-weight:600; margin-bottom:3px; color:var(--text); }
+  .reward-info p  { font-size:13px; color:var(--muted); }
+  .reward-val { margin-left:auto; font-size:14px; font-weight:700; color:var(--green); white-space:nowrap; }
+
+  .compare-table { background:var(--white); border:1.5px solid var(--border); border-radius:16px; overflow:hidden; box-shadow:0 8px 32px rgba(0,0,0,0.06); }
+  .ct-head { display:grid; grid-template-columns:1fr 1fr 1fr; background:var(--green); padding:14px 24px; font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#fff; }
+  .ct-row  { display:grid; grid-template-columns:1fr 1fr 1fr; padding:16px 24px; border-bottom:1px solid var(--border); font-size:14px; align-items:center; transition:background 0.15s; }
+  .ct-row:last-child { border-bottom:none; }
+  .ct-row:hover { background:var(--green-pale); }
+  .ct-row span:first-child { color:var(--text); font-weight:500; }
+  .ct-row span:nth-child(2) { color:var(--muted); }
+  .ct-row .earn { color:#16a34a; font-weight:700; }
+  .ct-highlight { background:var(--green-pale) !important; }
+  .ct-highlight span:first-child { color:var(--green); font-weight:700; }
+
+  /* TESTIMONIALS */
+  .social { background: var(--white); }
+  .social-header { text-align:center; margin-bottom:56px; }
+  .social-header .section-sub,.social-header .section-title { margin:0 auto 16px; text-align:center; }
+  .testimonials-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+
+  .tcard { background:var(--off-white); border:1.5px solid var(--border); border-radius:16px; padding:28px; transition:border-color 0.2s,transform 0.2s,box-shadow 0.2s; }
+  .tcard:hover { border-color:var(--green-mid); transform:translateY(-4px); box-shadow:0 12px 36px rgba(26,122,69,0.1); }
+  .tcard-stars { color:var(--green); font-size:14px; letter-spacing:2px; margin-bottom:14px; }
+  .tcard-text  { font-size:14px; color:var(--text2); line-height:1.7; margin-bottom:20px; font-style:italic; }
+  .tcard-author { display:flex; align-items:center; gap:12px; }
+  .tcard-avatar { width:38px; height:38px; border-radius:50%; background:var(--green); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; flex-shrink:0; }
+  .tcard-name { font-size:14px; font-weight:700; color:var(--text); }
+  .tcard-tag  { font-size:12px; color:var(--muted); margin-top:2px; }
+
+  /* CTA */
+  .cta-section { background:linear-gradient(135deg,var(--green-dim) 0%,var(--green) 55%,var(--green-mid) 100%); text-align:center; padding:110px 56px; position:relative; overflow:hidden; }
+  .cta-section::before { content:''; position:absolute; top:-120px; left:50%; transform:translateX(-50%); width:700px; height:700px; border-radius:50%; background:radial-gradient(circle,rgba(255,255,255,0.08) 0%,transparent 70%); }
+  .cta-section .section-tag { color:rgba(255,255,255,0.7); }
+  .cta-section .section-title { color:#fff; font-size:clamp(34px,5vw,60px); margin:0 auto 16px; max-width:700px; }
+  .cta-section .section-sub { color:rgba(255,255,255,0.72); margin:0 auto 48px; text-align:center; }
+  .cta-actions { display:flex; justify-content:center; gap:16px; flex-wrap:wrap; }
+
+  .btn-white { background:#fff; color:var(--green); font-weight:700; font-size:15px; padding:16px 36px; border-radius:10px; text-decoration:none; box-shadow:0 8px 28px rgba(0,0,0,0.18); transition:transform 0.2s,box-shadow 0.2s; }
+  .btn-white:hover { transform:translateY(-2px); box-shadow:0 14px 36px rgba(0,0,0,0.25); }
+  .btn-outline-white { background:transparent; color:#fff; font-weight:600; font-size:15px; padding:15px 28px; border-radius:10px; text-decoration:none; border:2px solid rgba(255,255,255,0.45); transition:border-color 0.2s,background 0.2s; }
+  .btn-outline-white:hover { border-color:#fff; background:rgba(255,255,255,0.1); }
+
+  /* WHATSAPP FLOAT */
+  .wa-float { position:fixed; bottom:32px; right:32px; z-index:999; display:flex; align-items:center; gap:10px; background:var(--wa-green); border-radius:50px; padding:14px 22px 14px 18px; text-decoration:none; box-shadow:0 8px 32px rgba(37,211,102,0.45); transition:transform 0.2s,box-shadow 0.2s; animation:waPop 0.6s 1.5s cubic-bezier(0.34,1.56,0.64,1) both; }
+  @keyframes waPop { from{opacity:0;transform:scale(0.5) translateY(20px)} to{opacity:1;transform:scale(1) translateY(0)} }
+  .wa-float:hover { transform:scale(1.05) translateY(-2px); box-shadow:0 14px 40px rgba(37,211,102,0.6); }
+  .wa-icon { width:26px; height:26px; flex-shrink:0; }
+  .wa-text { font-size:14px; font-weight:700; color:#fff; white-space:nowrap; }
+  .wa-dot  { position:absolute; top:-4px; right:-4px; width:14px; height:14px; border-radius:50%; background:#ff4444; border:2px solid #fff; animation:ring 2s ease-in-out infinite; }
+  @keyframes ring { 0%,100%{transform:scale(1)} 50%{transform:scale(1.4);opacity:0.7} }
+
+  /* FOOTER */
+  footer { background:var(--text); padding:44px 56px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:24px; }
+  .footer-logo { font-family:'Playfair Display',serif; font-size:20px; font-weight:900; color:var(--green-light); }
+  .footer-links { display:flex; gap:28px; flex-wrap:wrap; }
+  .footer-links a { color:rgba(255,255,255,0.5); text-decoration:none; font-size:13px; transition:color 0.2s; }
+  .footer-links a:hover { color:var(--green-light); }
+  .footer-copy { font-size:12px; color:rgba(255,255,255,0.32); }
+
+  /* RESPONSIVE */
+  @media (max-width:920px) {
+    nav { padding:16px 24px; }
+    .nav-links { display:none; }
+    section { padding:70px 24px; }
+    .hero { padding:110px 24px 60px; }
+    .benefits-grid,.testimonials-grid { grid-template-columns:1fr; }
+    .how-inner,.rewards-inner { grid-template-columns:1fr; gap:48px; }
+    .card-visual { height:300px; }
+    .cc-card { width:270px; height:168px; padding:20px; }
+    footer { flex-direction:column; align-items:flex-start; padding:32px 24px; }
+    .wa-float { bottom:20px; right:20px; }
+  }
+  @media (min-width:921px) and (max-width:1200px) {
+    .benefits-grid { grid-template-columns:repeat(2,1fr); }
+    .testimonials-grid { grid-template-columns:repeat(2,1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">CultCredit</div>
+  <ul class="nav-links">
+    <li><a href="#benefits">Benefits</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#rewards">Rewards</a></li>
+    <li><a href="#join" class="nav-cta">Get Early Access</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-content">
+    <div class="hero-badge"><span class="pulse-dot"></span> For Credit Card Holders</div>
+    <h1>Your Card.<br><em>Unlimited</em><br>Rewards.</h1>
+    <p class="hero-sub">CultCredit's AI scans 20+ platforms, stacks your card's exclusive discounts, cashback, and hidden offers — so every purchase earns maximum value, automatically.</p>
+    <div class="hero-actions">
+      <a href="#join" class="btn-primary">Start Maximizing →</a>
+      <a href="#how" class="btn-outline">See How It Works</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS TICKER -->
+<div class="stats-bar">
+  <div class="stats-track">
+    <div class="stat-item"><span class="stat-num">₹15,000+</span><span class="stat-label">Avg. Annual Savings</span></div>
+    <span class="stat-dot"></span>
+    <div class="stat-item"><span class="stat-num">20+</span><span class="stat-label">Platforms Scanned</span></div>
+    <span class="stat-dot"></span>
+    <div class="stat-item"><span class="stat-num">75M</span><span class="stat-label">Credit Cards in India</span></div>
+    <span class="stat-dot"></span>
+    <div class="stat-item"><span class="stat-num">5–15%</span><span class="stat-label">Extra Cashback Unlocked</span></div>
+    <span class="stat-dot"></span>
+    <div class="stat-item"><span class="stat-num">Real-Time</span><span class="stat-label">AI Price Intelligence</span></div>
+    <span class="stat-dot"></span>
+    <div class="stat-item"><span class="stat-num">₹15,000+</span><span class="stat-label">Avg. Annual Savings</span></div>
+    <span class="stat-dot"></span>
+    <div class="stat-item"><span class="stat-num">20+</span><span class="stat-label">Platforms Scanned</span></div>
+    <span class="stat-dot"></span>
+    <div class="stat-item"><span class="stat-num">75M</span><span class="stat-label">Credit Cards in India</span></div>
+    <span class="stat-dot"></span>
+    <div class="stat-item"><span class="stat-num">5–15%</span><span class="stat-label">Extra Cashback Unlocked</span></div>
+    <span class="stat-dot"></span>
+    <div class="stat-item"><span class="stat-num">Real-Time</span><span class="stat-label">AI Price Intelligence</span></div>
+  </div>
+</div>
+
+<!-- BENEFITS -->
+<section class="benefits" id="benefits">
+  <div class="benefits-header">
+    <div>
+      <span class="section-tag">Why Cardholders Love Us</span>
+      <h2 class="section-title">Your Card Has More Power<br>Than You're Using</h2>
+    </div>
+    <p class="section-sub" style="max-width:340px;">Most cardholders tap less than 30% of their card's true earnings. We fix that.</p>
+  </div>
+  <div class="benefits-grid">
+    <div class="benefit-card">
+      <div class="benefit-icon">🔍</div>
+      <div class="benefit-title">AI Cross-Platform Scan</div>
+      <div class="benefit-desc">Scans Amazon, Flipkart, Myntra, Nykaa and 16 more platforms — including hidden new-user offers most shoppers never see.</div>
+      <span class="benefit-pill">Saves avg. ₹800 per purchase</span>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">💳</div>
+      <div class="benefit-title">Card-Specific Stacking</div>
+      <div class="benefit-desc">Matches your HDFC, Axis, ICICI, SBI, or Amex card to live bank offers, EMI benefits, and exclusive cardholder discounts.</div>
+      <span class="benefit-pill">Unlocks up to 15% extra</span>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">⚡</div>
+      <div class="benefit-title">One-Click Checkout</div>
+      <div class="benefit-desc">Stop juggling 6 apps. CultCredit finds the deal, applies the coupon, and completes the purchase with rewards credited instantly.</div>
+      <span class="benefit-pill">Under 30 seconds per order</span>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">🏆</div>
+      <div class="benefit-title">Reward Points Optimizer</div>
+      <div class="benefit-desc">Know exactly which card to swipe — groceries, travel, electronics — to hit milestone bonuses faster than ever before.</div>
+      <span class="benefit-pill">2x faster milestone reach</span>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">🔔</div>
+      <div class="benefit-title">Live Deal Alerts</div>
+      <div class="benefit-desc">Price dropped on your wishlist item? Your card just unlocked a limited-period offer? You're notified the second it matters.</div>
+      <span class="benefit-pill">Never miss a deal again</span>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">🛡️</div>
+      <div class="benefit-title">Escrow-Protected Payments</div>
+      <div class="benefit-desc">Every rupee secured in escrow until delivery confirmation. Enterprise-grade KYC and real-time fraud detection on every transaction.</div>
+      <span class="benefit-pill">100% transaction safety</span>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="how-inner">
+    <div>
+      <span class="section-tag">The Process</span>
+      <h2 class="section-title">From Search to Savings in 5 Steps</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content"><h4>Search Any Product</h4><p>Type what you want in the CultCredit app — any category, any brand.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content"><h4>AI Scans 20+ Platforms</h4><p>In seconds, our AI maps prices, coupons, and your card's live bank offers across every major Indian e-commerce platform.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content"><h4>See Your True Final Price</h4><p>One number — after all discounts, cashback, and card rewards are fully stacked.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-content"><h4>Pay Securely via Escrow</h4><p>Your card completes the transaction. Funds stay protected until delivery is confirmed.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-content"><h4>Cashback + Points Credited</h4><p>Rewards hit your account immediately — no 30-day waits, no manual claims.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="card-visual">
+      <div class="cc-card cc-card-1">
+        <div class="cc-bank-w">HDFC Regalia</div>
+        <div class="cc-chip"></div>
+        <div><div class="cc-num-w">•••• •••• •••• 4821</div><div class="cc-holder-w">PRIYA SHARMA</div></div>
+      </div>
+      <div class="cc-card cc-card-2">
+        <div class="cc-bank-g">Axis Magnus</div>
+        <div class="cc-chip cc-chip-2"></div>
+        <div><div class="cc-num-g">•••• •••• •••• 7743</div><div class="cc-holder-g">RAHUL VERMA</div></div>
+      </div>
+      <div class="savings-badge">
+        <div class="amount">₹3,240</div>
+        <div class="label">Saved this month</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REWARDS -->
+<section class="rewards" id="rewards">
+  <div class="rewards-inner">
+    <div>
+      <span class="section-tag">Earn More</span>
+      <h2 class="section-title">Every Swipe,<br>Maximized</h2>
+      <p class="section-sub">CultCredit knows which card earns most in each category. Stop leaving points on the table.</p>
+      <div class="rewards-list">
+        <div class="reward-item">
+          <div class="reward-icon">✈️</div>
+          <div class="reward-info"><h5>Travel Bookings</h5><p>Flights, hotels, cabs — stacked with card travel benefits</p></div>
+          <div class="reward-val">Up to 10X pts</div>
+        </div>
+        <div class="reward-item">
+          <div class="reward-icon">📱</div>
+          <div class="reward-info"><h5>Electronics</h5><p>Best bank offers + zero-cost EMI + cashback combined</p></div>
+          <div class="reward-val">Up to 15% off</div>
+        </div>
+        <div class="reward-item">
+          <div class="reward-icon">👗</div>
+          <div class="reward-info"><h5>Fashion & Lifestyle</h5><p>New-user coupons + card offers across Myntra, Ajio, Nykaa</p></div>
+          <div class="reward-val">₹500–₹2,000 back</div>
+        </div>
+        <div class="reward-item">
+          <div class="reward-icon">🛒</div>
+          <div class="reward-info"><h5>Grocery & Daily Needs</h5><p>Recurring saves with your card's grocery acceleration</p></div>
+          <div class="reward-val">5% every order</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <span class="section-tag">Sample Comparison</span>
+      <h3 style="font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--text);margin:8px 0 6px;">Buy iPhone 15 — ₹79,900</h3>
+      <p style="font-size:14px;color:var(--muted);margin-bottom:20px;">What CultCredit unlocks vs. buying directly</p>
+      <div class="compare-table">
+        <div class="ct-head"><span>Platform</span><span>Your Price</span><span>You Save</span></div>
+        <div class="ct-row"><span>Amazon (direct)</span><span>₹79,900</span><span class="earn" style="color:var(--muted);">—</span></div>
+        <div class="ct-row"><span>Flipkart + Coupon</span><span>₹76,400</span><span class="earn">₹3,500</span></div>
+        <div class="ct-row ct-highlight"><span>CultCredit ✦</span><span style="font-weight:700;">₹68,200</span><span class="earn" style="font-size:15px;">₹11,700</span></div>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin-top:10px;padding-left:4px;">*HDFC Regalia bank offer + 10X reward points + hidden new-user coupon + CultCredit cashback</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="social">
+  <div class="social-header">
+    <span class="section-tag">What Our Members Say</span>
+    <h2 class="section-title">Cardholders Who Switched to Smart</h2>
+    <p class="section-sub">Real users, real savings. Premium cardholders share how CultCredit changed how they shop.</p>
+  </div>
+  <div class="testimonials-grid">
+    <div class="tcard">
+      <div class="tcard-stars">★★★★★</div>
+      <p class="tcard-text">"I have an Axis Magnus and thought I was using it well. CultCredit showed me I was missing ₹4,000+ in stacked benefits every month. The comparison is eye-opening."</p>
+      <div class="tcard-author"><div class="tcard-avatar">R</div><div><div class="tcard-name">Rahul M.</div><div class="tcard-tag">Axis Magnus · Bangalore</div></div></div>
+    </div>
+    <div class="tcard">
+      <div class="tcard-stars">★★★★★</div>
+      <p class="tcard-text">"Saved ₹11,200 on a laptop. CultCredit found a platform with my HDFC bank offer + a new-user coupon I'd never have found myself. Like a financial advisor for shopping."</p>
+      <div class="tcard-author"><div class="tcard-avatar">P</div><div><div class="tcard-name">Priya S.</div><div class="tcard-tag">HDFC Regalia · Mumbai</div></div></div>
+    </div>
+    <div class="tcard">
+      <div class="tcard-stars">★★★★★</div>
+      <p class="tcard-text">"Hit my ICICI milestone 6 weeks early and got the ₹5,000 voucher. CultCredit told me exactly which purchases to make where. Absolute game changer."</p>
+      <div class="tcard-author"><div class="tcard-avatar">A</div><div><div class="tcard-name">Arjun K.</div><div class="tcard-tag">ICICI Sapphiro · Delhi</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="join">
+  <span class="section-tag">Get Early Access</span>
+  <h2 class="section-title">You Have the Card.<br>We Have the Strategy.</h2>
+  <p class="section-sub">Join thousands of smart cardholders already saving ₹15,000+ annually. Early access is completely free.</p>
+  <div class="cta-actions">
+    <a href="https://wa.me/917999999999?text=Hi%20CultCredit!%20I%20want%20early%20access%20to%20maximize%20my%20credit%20card%20rewards." class="btn-white" target="_blank">Join via WhatsApp →</a>
+    <a href="#benefits" class="btn-outline-white">Learn More</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">CultCredit</div>
+  <div class="footer-links">
+    <a href="#benefits">Benefits</a>
+    <a href="#how">How It Works</a>
+    <a href="#rewards">Rewards</a>
+    <a href="https://wa.me/" target="_blank">WhatsApp Us</a>
+  </div>
+  <div class="footer-copy">© 2025 CultCredit · India's Smartest Shopping + Credit Benefit Engine</div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a class="wa-float" href="https://wa.me/917999999999?text=Hi%20CultCredit!%20I%20want%20to%20maximize%20my%20credit%20card%20rewards.%20Please%20tell%20me%20more!" target="_blank" rel="noopener">
+  <div class="wa-dot"></div>
+  <svg class="wa-icon" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+  </svg>
+  <span class="wa-text">Connect with us</span>
+</a>
+
+</body>
+</html>
